@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>🌊 Flood Rescue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="gameContainer">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-item">👥 <span>Rescued: <span id="scoreDisplay">0</span></span></div>
+      <div class="hud-item">❤️
+        <div class="health-bar-container">
+          <div class="health-bar" id="healthBar"></div>
+        </div>
+        <span id="healthText" style="font-size:.75rem;">200</span>
+      </div>
+      <div class="hud-item">⏱ <span id="timerDisplay">90</span>s</div>
+    </div>
+
+    <div id="diffBadge">Lvl 1</div>
+    <div id="comboDisplay" style="opacity:0"></div>
+    <div id="powerupBar"></div>
+
+    <!-- Touch Controls -->
+    <div id="touchControls">
+      <div id="dpad">
+        <div class="dpad-btn" id="btnLeft" data-key="left">◀</div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div class="dpad-btn" id="btnUp" data-key="up" style="width:52px;height:52px">▲</div>
+        </div>
+        <div class="dpad-btn" id="btnRight" data-key="right">▶</div>
+      </div>
+      <div id="jumpBtn">↑</div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen">
+      <h1>🌊 Flood Rescue</h1>
+      <h2>Save survivors before the flood rises!</h2>
+      <div class="diff-row">
+        <button class="btn btn-start" onclick="startGame('easy')">Easy</button>
+        <button class="btn btn-start" onclick="startGame('normal')">Normal</button>
+        <button class="btn btn-start" style="background:linear-gradient(135deg,#EF5350,#B71C1C)"
+          onclick="startGame('hard')">Hard</button>
+      </div>
+      <div class="instructions">
+        <h3>How to Play</h3>
+        <p>📱 Mobile: Use D-pad to move, Jump button to leap</p>
+        <p>⌨️ Desktop: Arrow / WASD keys + Space to jump</p>
+        <p>🟡 Rescue yellow survivors &nbsp; ⭐ VIP = 3 pts</p>
+        <p>👟 Speed &nbsp; 🦺 Vest &nbsp; 🪖 Tank — collect power-ups!</p>
+        <p>Rescue quickly for combo bonuses!</p>
+        <p>Reach the green SAFE ZONE to win!</p>
+      </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pauseScreen" class="screen hidden">
+      <h1>⏸ Paused</h1>
+      <div class="btn-row">
+        <button class="btn btn-resume" onclick="resumeGame()">▶ Resume</button>
+        <button class="btn btn-exit" onclick="exitToMenu()">✕ Exit</button>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="screen hidden">
+      <h1>💀 Game Over</h1>
+      <div class="stats">
+        <p>People Rescued: <span id="finalScore">0</span></p>
+        <p id="deathReason">The flood got you...</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-restart" onclick="startGame(lastDiff)">Try Again</button>
+        <button class="btn btn-exit" onclick="exitToMenu()">✕ Exit</button>
+      </div>
+    </div>
+
+    <!-- Win Screen -->
+    <div id="winScreen" class="screen hidden">
+      <h1>🎉 You Made It!</h1>
+      <div class="stats">
+        <p>People Rescued: <span id="winScore">0</span></p>
+        <p>Combo Bonus: <span id="winCombo">0</span></p>
+        <p>Time Remaining: <span id="winTime">0</span>s</p>
+        <p>Final Score: <span id="winFinal">0</span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-restart" onclick="startGame(lastDiff)">Play Again</button>
+        <button class="btn btn-exit" onclick="exitToMenu()">✕ Exit</button>
+      </div>
+    </div>
+
+    <!-- Top Buttons -->
+    <div id="topButtons">
+      <button class="icon-btn" id="pauseBtn" onclick="togglePause()">⏸</button>
+      <button class="icon-btn" id="soundToggle" onclick="toggleSound()">🔊</button>
+      <button class="icon-btn" onclick="exitToMenu()">✕</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+
+</html>

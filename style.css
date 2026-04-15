@@ -1,0 +1,373 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #1a1a2e;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#gameContainer {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+#gameCanvas {
+  display: block;
+  max-width: 100vw;
+}
+
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.88);
+  z-index: 10;
+  color: white;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+.screen h1 {
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  margin-bottom: .5rem;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, .4);
+}
+
+.screen h2 {
+  font-size: clamp(.9rem, 2.5vw, 1.2rem);
+  margin-bottom: 1.5rem;
+  opacity: .85;
+  text-align: center;
+  padding: 0 10px;
+}
+
+.screen p {
+  font-size: .9rem;
+  margin-bottom: .4rem;
+  opacity: .8;
+}
+
+#startScreen h1 {
+  color: #4FC3F7;
+}
+
+#gameOverScreen h1 {
+  color: #EF5350;
+}
+
+#winScreen h1 {
+  color: #66BB6A;
+}
+
+#pauseScreen h1 {
+  color: #FFA726;
+}
+
+.btn {
+  padding: 10px 24px;
+  font-size: .9rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all .2s;
+  margin-top: .6rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  touch-action: manipulation;
+}
+
+.btn-start {
+  background: linear-gradient(135deg, #4FC3F7, #29B6F6);
+  color: white;
+}
+
+.btn-restart {
+  background: linear-gradient(135deg, #66BB6A, #43A047);
+  color: white;
+}
+
+.btn-resume {
+  background: linear-gradient(135deg, #FFA726, #FB8C00);
+  color: white;
+}
+
+.btn-exit {
+  background: linear-gradient(135deg, #EF5350, #E53935);
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.instructions {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, .08);
+  border-radius: 10px;
+  max-width: 380px;
+  text-align: left;
+  font-size: .82rem;
+  color: #ccc;
+}
+
+.instructions h3 {
+  color: #4FC3F7;
+  margin-bottom: .6rem;
+  text-align: center;
+}
+
+.instructions p {
+  margin-bottom: .35rem;
+}
+
+.stats {
+  margin: .7rem 0;
+  padding: .7rem 1.2rem;
+  background: rgba(255, 255, 255, .08);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stats p {
+  font-size: 1rem;
+  margin: .35rem 0;
+  color: #fff;
+}
+
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .7) 0%, transparent 100%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hud-item {
+  display: flex;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+  font-size: .85rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, .5);
+  gap: 5px;
+}
+
+.health-bar-container {
+  width: 100px;
+  height: 14px;
+  background: rgba(0, 0, 0, .5);
+  border-radius: 7px;
+  overflow: hidden;
+  border: 2px solid white;
+}
+
+.health-bar {
+  height: 100%;
+  transition: width .3s;
+}
+
+#topButtons {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 15;
+  display: flex;
+  gap: 5px;
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, .2);
+  border: none;
+  color: white;
+  padding: 6px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background .2s;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, .35);
+}
+
+#powerupBar {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.pup-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  border: 2px solid rgba(255, 255, 255, .4);
+  background: rgba(0, 0, 0, .5);
+  color: white;
+  font-weight: bold;
+  position: relative;
+}
+
+.pup-timer {
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: #4FC3F7;
+  transition: width .1s;
+}
+
+#diffBadge {
+  position: absolute;
+  top: 42px;
+  right: 8px;
+  background: rgba(0, 0, 0, .6);
+  color: #FFA726;
+  font-size: .72rem;
+  padding: 3px 7px;
+  border-radius: 10px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#comboDisplay {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #FFD700;
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .8);
+  z-index: 5;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+
+/* Mobile touch controls */
+#touchControls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .55) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+#dpad {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: all;
+}
+
+.dpad-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .18);
+  border: 2px solid rgba(255, 255, 255, .35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: white;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+  transition: background .1s;
+}
+
+.dpad-btn:active,
+.dpad-btn.active {
+  background: rgba(255, 255, 255, .4);
+}
+
+#jumpBtn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(76, 175, 80, .6);
+  border: 3px solid rgba(76, 175, 80, .9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+  pointer-events: all;
+  transition: background .1s;
+}
+
+#jumpBtn:active,
+#jumpBtn.active {
+  background: rgba(76, 175, 80, .9);
+}
+
+.diff-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: .8rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
